@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공장 제작 - 원재료 역산 & 실시간 수익 분배 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">공장 제작</div>
+      <div class="h1">원재료 역산 & 실시간 수익 분배 계산기</div>
+      <div class="sub">아이템 수량을 넣어 원재료를 계산하고, 참여자별 투입 광물 지분에 따른 판매가를 분배하세요.</div>
+    </div>
+
+    <div class="grid">
+      <!-- 왼쪽: 입력 목록 -->
+      <div id="category-list"></div>
+
+      <!-- 오른쪽: 결과 출력 -->
+      <div class="out" id="output-panel"></div>
+    </div>
+
+    <!-- 중간: 팀원 광물 기여도 & 판매가 분배 섹션 -->
+    <div class="contrib-section">
+      <div class="contrib-head">
+        <div>
+          <div class="eyebrow">실시간 판매가 분배 시스템</div>
+          <div class="h2">팀원별 광물 기여도 & 판매가 분배금 계산</div>
+        </div>
+        <button class="btn-add" id="add-member-btn">+ 팀원 추가</button>
+      </div>
+      <p class="sub">선택한 아이템 제작에 필요한 광물만 입력할 수 있습니다. (팀원 모두에게 실시간 공유됩니다)</p>
+
+      <div id="members-container"></div>
+
+      <!-- 기여도 결과 요약 카드 -->
+      <div class="card contrib-summary" id="contrib-summary-card"></div>
+    </div>
+
+    <!-- 하단: 팀원별 광물 누적 창고 섹션 -->
+    <div class="contrib-section">
+      <div class="contrib-head">
+        <div>
+          <div class="eyebrow">실시간 창고 재고 관리</div>
+          <div class="h2">팀원별 광물 모은 누적 수량 관리</div>
+        </div>
+        <button class="btn-add" id="add-stock-member-btn">+ 팀원 추가</button>
+      </div>
+      <p class="sub">각 팀원이 개인 창고에 보유 중인 모든 원광물의 누적 수량을 관리합니다.</p>
+
+      <div id="stock-members-container"></div>
+
+      <!-- 창고 누적 합계 요약 카드 -->
+      <div class="card contrib-summary" id="stock-summary-card"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK 추가 -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

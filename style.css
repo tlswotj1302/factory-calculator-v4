@@ -1,0 +1,452 @@
+:root {
+  --bg: #101315;
+  --panel: #171B1F;
+  --sunk: #0C0F11;
+  --line: #2A3238;
+  --txt: #DDE4E7;
+  --dim: #7C8A91;
+  --vd: #58C0A8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
+  padding: 20px 16px 64px;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--vd);
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+  letter-spacing: -.01em;
+}
+
+.h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 400px;
+    align-items: start;
+  }
+  .out {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+.cat {
+  margin-bottom: 22px;
+}
+
+.catname {
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--dim);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.catname:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--panel);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  margin-bottom: 5px;
+  transition: border-color .15s;
+}
+
+.row.on {
+  border-color: var(--vd);
+}
+
+.rname {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.rtime {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--sunk);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.step button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font-size: 17px;
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.step button:hover {
+  color: var(--vd);
+  background: #ffffff0d;
+}
+
+.step button:focus-visible {
+  outline: 2px solid var(--vd);
+  outline-offset: -2px;
+}
+
+.step input {
+  width: 46px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--txt);
+  text-align: center;
+  font-size: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.step input:focus {
+  outline: none;
+  color: var(--vd);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.ctitle {
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ore {
+  margin-bottom: 13px;
+}
+
+.oretop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.orename {
+  font-size: 13px;
+}
+
+.oreval {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.orestack {
+  font-size: 11px;
+  color: var(--dim);
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.bar {
+  height: 5px;
+  background: var(--sunk);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.mrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 4px 0;
+}
+
+.mrow span:last-child {
+  font-weight: 600;
+}
+
+.stage {
+  margin-bottom: 12px;
+}
+
+.stagename {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--vd);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.profit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.profitval {
+  font-size: 24px;
+  font-weight: 600;
+  color: #5AC48F;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.timeval {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.empty {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  padding: 28px 12px;
+}
+
+.reset {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  border-radius: 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.reset:hover {
+  border-color: var(--vd);
+  color: var(--vd);
+}
+
+/* ── 기여도 & 창고 섹션 공통 스타일 ───────────────── */
+.contrib-section {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.contrib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.btn-add {
+  padding: 8px 14px;
+  background: var(--vd);
+  color: var(--sunk);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  opacity: 0.9;
+}
+
+.member-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.member-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.member-name-input {
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  width: 180px;
+}
+
+.member-name-input:focus {
+  outline: none;
+  border-color: var(--vd);
+}
+
+.btn-del {
+  background: transparent;
+  color: #E55353;
+  border: 1px solid #E55353;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-del:hover {
+  background: #E5535322;
+}
+
+.member-ores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.ore-input-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ore-input-item label {
+  font-size: 11px;
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+}
+
+.ore-input-item input {
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.ore-input-item input:focus {
+  outline: none;
+  border-color: var(--vd);
+}
+
+.contrib-summary {
+  margin-top: 24px;
+  background: var(--sunk);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-member {
+  font-weight: 600;
+}
+
+.summary-val {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
